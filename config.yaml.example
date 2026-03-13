@@ -1,0 +1,60 @@
+# JIRA Configuration
+# 请填入你的 JIRA 信息
+
+jira:
+  url: "https://jira.yourcompany.com"
+  user: "your.email@company.com"
+  api_token: "YOUR_JIRA_API_TOKEN"
+
+# Gerrit Configuration (可选，用于分析代码变更)
+gerrit:
+  url: "https://gerrit.googlesource.com/a"  # 你的 Gerrit URL
+  user: "your-gerrit-username"
+  token: "YOUR_GERRIT-TOKEN"  # HTTP Password
+
+# AI Configuration (用于图片/视频/代码分析)
+ai:
+  # 服务提供商: openai 或 gemini
+  provider: "gemini"
+  
+  # API Key
+  api_key: "YOUR_GEMINI_API_KEY"
+  
+  # 模型选择
+  # Gemini: gemini-1.5-pro, gemini-1.5-flash, gemini-2.0-flash
+  # OpenAI: gpt-4o, gpt-4o-mini, gpt-4-turbo
+  image_model: "gemini-1.5-flash"
+  video_model: "gemini-1.5-flash"
+
+# 自定义分析 Prompt (可选)
+# 创建 analysis_prompts.yaml 文件来定义自己的分析维度
+# prompts_file: "analysis_prompts.yaml"
+
+# Search Configuration
+search:
+  # 默认 JQL 查询 - 性能相关的 Bug
+  jql: "type = Bug AND (labels = performance OR labels = fps OR labels = jank OR labels = 功耗 OR labels = 卡顿 OR component ~ Performance) ORDER BY created DESC"
+  max_results: 100
+
+# Download Configuration
+download:
+  extensions:
+    - .perfetto
+    - .traces
+    - .trace
+    - .mp4
+    - .mkv    - .webm
+    - .png
+    - .jpg
+    - .jpeg
+    - .gif
+    - .txt
+    - .log
+    - .html
+    - .zip
+  max_size: 500
+  concurrent: 3
+
+# Output Configuration
+output:
+  base_dir: "./jira-knowledge-base"
